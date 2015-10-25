@@ -1,31 +1,35 @@
-#### Known errors or issues for wordmove
+Know errors, issues & fixes
+=====================================
 
-##### SyntaxError
+Wordmove errors
+-----------------
++ [SyntaxError](#syntaxerror)  
++ [Net::SCP::Error](#netscperror)  
++ [Encoding error](#encoding-error)  
+
+- - - - - - - - - - - - - -
+
+####SyntaxError
+
 If you get a SyntaxError, check if your Movefile is valid (beware of indentation). Useful link: http://yamllint.com
 ```bash
 /usr/local/rbenv/versions/2.1.2/lib/ruby/2.1.0/psych.rb:370:in `parse': (<unknown>):
  did not find expected key while parsing a block mapping at line 12 column 3 (Psych::SyntaxError)
 ```
+- - - - - - - - - - - - - -
 
-
-##### Use absolute paths not ~/
+#### Net::SCP::Error
+If you get a Net::SCP::Error make sure you're using absolute paths (not ~/) in your Movefile
 ```bash
 SCP did not finish successfully (1): scp: 
 ~/apps/devalgebramaterijali/public/wp-content/dump.sql: No such file or directory (Net::SCP::Error)
 
 ```
+- - - - - - - - - - - - - -
 
+#### Encoding error
+If an encoding issues occur, try hard-code a fix :( as suggested in [issue #78](https://github.com/welaika/wordmove/issues/78).
 
-##### SyntaxError
-If you get a SyntaxError, check if your Movefile is valid (beware of indentation). Useful link: http://yamllint.com
-```bash
-/usr/local/rbenv/versions/2.1.2/lib/ruby/2.1.0/psych.rb:370:in `parse': (<unknown>):
-did not find expected key while parsing a block mapping at line 12 column 3 (Psych::SyntaxError)
-```
-
-
-##### Encoding error
-If an encoding issues occur, try hard-code a fix :( as suggested in [issue #78]( https://github.com/welaika/wordmove/issues/78).
 ```bash
 /usr/local/rbenv/versions/2.1.2/lib/ruby/gems/2.1.0/gems/wordmove-1.2.0/lib/wordmove/sql_adapter.rb:44:in `gsub!': 
 invalid byte sequence in US-ASCII (ArgumentError)
